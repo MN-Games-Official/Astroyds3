@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+@theme {
+  --color-washi: #fdfaf6;
+  --color-washi-dark: #f5f0e6;
+  --color-stone: #e8e6e1;
+  --color-ink: #1a1a1a;
+  --color-ink-light: #2c2c2c;
+  --color-ivory: #fffff8;
+  --color-parchment: #f0ebd8;
+  --color-seal-red: #d13434;
+  --color-charcoal: #121212;
+  --color-charcoal-light: #1e1e1e;
+  --color-lacquer: #0a0a0a;
+  --color-graphite: #2a2a2a;
+
+  --font-serif: "Times New Roman", Times, serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-japanese: "Noto Serif JP", "Shippori Mincho", "Yu Mincho", serif;
+}
+
+@layer base {
+  :root {
+    --background: var(--color-washi);
+    --foreground: var(--color-ink);
+    --surface: var(--color-washi-dark);
+    --border: var(--color-stone);
+    --accent: var(--color-seal-red);
+    --muted: #888888;
+  }
+
+  .dark {
+    --background: var(--color-lacquer);
+    --foreground: var(--color-washi);
+    --surface: var(--color-charcoal);
+    --border: var(--color-graphite);
+    --accent: var(--color-seal-red);
+    --muted: #a0a0a0;
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-[var(--background)] text-[var(--foreground)] font-sans antialiased transition-colors duration-500 selection:bg-black selection:text-white dark:selection:bg-white dark:selection:text-black;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif tracking-tight;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .writing-vertical-rl {
+    writing-mode: vertical-rl;
+  }
+
+  .text-shadow-premium {
+    text-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  }
+
+  .dark .text-shadow-premium {
+    text-shadow: 0 4px 12px rgba(255,255,255,0.02);
+  }
+
+  .bg-paper-texture {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+  }
+
+  .dark .bg-paper-texture {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+  }
+
+  .brush-divider {
+    background-image: linear-gradient(90deg, transparent, var(--foreground) 20%, var(--foreground) 80%, transparent);
+    height: 1px;
+    opacity: 0.15;
+    mask-image: url("data:image/svg+xml,%3Csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.05' numOctaves='3'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='5'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+  }
+
+  .glass-panel {
+    @apply bg-[var(--surface)]/60 backdrop-blur-lg border border-[var(--border)]/30 shadow-sm;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted);
+}
